@@ -1209,6 +1209,9 @@ function mountGuide(): HTMLElement {
   return h("div", { class: "guide" }, toggle, steps);
 }
 
+/** The two notes under "Add a token", in page order: what the Owner and token fields are described by (3.12, Accessibility). */
+const TOKEN_NOTE_IDS = "token-replace-note token-note";
+
 /**
  * The "Private repos" panel (3.12): the toggle with its summary, then the
  * rows, the block for a token an earlier vizi saved, "Add a token" and
@@ -1222,6 +1225,7 @@ function mountPanel(): HTMLElement {
     placeholder: "owner",
     autocomplete: "off",
     spellcheck: "false",
+    "aria-describedby": TOKEN_NOTE_IDS,
   });
   owner.addEventListener("input", () => {
     ownerTyped = owner.value !== "";
@@ -1233,6 +1237,7 @@ function mountPanel(): HTMLElement {
     placeholder: "github_pat_…",
     autocomplete: "off",
     spellcheck: "false",
+    "aria-describedby": TOKEN_NOTE_IDS,
   });
   const remember = h("input", { id: "token-remember", type: "checkbox" });
   const use = h("button", { id: "token-use", type: "button", class: "primary" }, "Add");
