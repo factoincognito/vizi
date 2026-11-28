@@ -18,6 +18,8 @@ import {
   GUIDE_TITLE,
   type GuidePart,
   partsText,
+  TOKEN_NOTE,
+  TOKEN_REPLACE_NOTE,
 } from "../src/start";
 import { isAllowedRequest } from "./guard";
 
@@ -301,6 +303,30 @@ test.describe("the Private repos panel (3.12)", () => {
     for (const id of ["owner-input", "token-input", "token-use", "token-remember"]) {
       expect(await page.locator(`#${id}`).evaluate((el) => el.closest("form")), id).toBeNull();
     }
+  });
+
+  test("the Owner field and the token field are described by both notes, the one-token note first (3.12, Accessibility)", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await openPanel(page);
+    const both = `${TOKEN_REPLACE_NOTE} ${TOKEN_NOTE}`;
+    await expect(page.locator("#owner-input")).toHaveAccessibleDescription(both);
+    await expect(page.locator("#token-input")).toHaveAccessibleDescription(both);
+    // Each id the fields name is on the page exactly once.
+    await expect(page.locator("#token-replace-note")).toHaveCount(1);
+    await expect(page.locator("#token-note")).toHaveCount(1);
+    for (const id of ["owner-input", "token-input"]) {
+      await expect(page.locator(`#${id}`), id).toHaveAttribute(
+        "aria-describedby",
+        "token-replace-note token-note",
+      );
+    }
+    // The names stay as they were: the notes describe, they do not name.
+    await expect(page.locator("#owner-input")).toHaveAccessibleName("Owner");
+    await expect(page.locator("#token-input")).toHaveAccessibleName(
+      "Fine-grained token, read-only",
+    );
   });
 });
 
