@@ -389,6 +389,14 @@ describe("hostile input stays fast and does not throw", () => {
     ["nested lists", "  ".repeat(100) + "- a\n".repeat(1000)],
     ["comment starts", "<!--".repeat(big / 4)],
     ["backslashes", "\\".repeat(big)],
+    // Heading ids are made unique over the whole document (3.7): n repeats of one slug used to
+    // cost about n squared lookups (20 000 lines took 9 s, 100 000 lines 10 minutes).
+    ["repeated headings", "# a\n".repeat(20_000)],
+    [
+      "repeated headings, each followed by one whose slug is the next number",
+      "# a\n# a-1\n".repeat(10_000),
+    ],
+    ["repeated headings in quotes and list items", "# a\n\n> # a\n\n- # a\n\n".repeat(7000)],
   ])("%s", (_name, input) => {
     let used = Number.NaN;
     expect(() => {
@@ -521,6 +529,131 @@ describe("heading slugs are unique within a document", () => {
 
   it("leaves a heading without a slug without one", () => {
     expect(slugs(lines("# ---", "# ---", "# a"))).toEqual(["", "", "a"]);
+  });
+
+  it("gives `# A`, `# A` and `# A 1` the ids a, a-1 and a-1-1", () => {
+    expect(slugs(lines("# A", "# A", "# A 1"))).toEqual(["a", "a-1", "a-1-1"]);
+  });
+
+  it("numbers three or more repeats one after another", () => {
+    expect(slugs(lines("# a", "# a", "# a", "# a", "# a"))).toEqual([
+      "a",
+      "a-1",
+      "a-2",
+      "a-3",
+      "a-4",
+    ]);
+  });
+
+  it("keeps a heading `a-1` that comes before the repeats, so the repeats skip it", () => {
+    expect(slugs(lines("# a-1", "# a", "# a", "# a"))).toEqual(["a-1", "a", "a-2", "a-3"]);
+  });
+
+  it("gives a heading `a-1` that comes after the repeats a suffix of its own", () => {
+    expect(slugs(lines("# a", "# a", "# a", "# a-1", "# a"))).toEqual([
+      "a",
+      "a-1",
+      "a-2",
+      "a-1-1",
+      "a-3",
+    ]);
+  });
+
+  it("skips an id that a later heading took by that very text", () => {
+    // `a-2` is free when it is written, so it is taken; the next `a` must go past it.
+    expect(slugs(lines("# a", "# a", "# a-2", "# a", "# a"))).toEqual([
+      "a",
+      "a-1",
+      "a-2",
+      "a-3",
+      "a-4",
+    ]);
+  });
+
+  it("skips ids that are all taken before the first repeat", () => {
+    expect(slugs(lines("# a-1", "# a-2", "# a-4", "# a", "# a", "# a", "# a"))).toEqual([
+      "a-1",
+      "a-2",
+      "a-4",
+      "a",
+      "a-3",
+      "a-5",
+      "a-6",
+    ]);
+  });
+
+  it("counts a base slug that itself ends in a number apart from the shorter slug", () => {
+    expect(slugs(lines("# a-1", "# a-1", "# a", "# a-1", "# a", "# a-1-1"))).toEqual([
+      "a-1",
+      "a-1-1",
+      "a",
+      "a-1-2",
+      "a-2",
+      "a-1-1-1",
+    ]);
+  });
+
+  it("counts each slug on its own when repeats are mixed", () => {
+    expect(slugs(lines("# a", "# b", "# a", "# b", "# a", "# b", "# b-1"))).toEqual([
+      "a",
+      "b",
+      "a-1",
+      "b-1",
+      "a-2",
+      "b-2",
+      "b-1-1",
+    ]);
+  });
+
+  it("shares one set between the document, quotes and list items, in any order", () => {
+    expect(
+      slugs(
+        lines("# a", "", "> # a", "> > # a", "", "- # a", "  - # a-1", "", "1. # a", "", "# a"),
+      ),
+    ).toEqual(["a", "a-1", "a-2", "a-3", "a-1-1", "a-4", "a-5"]);
+  });
+
+  it("leaves slugs of the empty string alone between repeats", () => {
+    expect(slugs(lines("# a", "# ---", "# a", "# ★", "# ---", "# a"))).toEqual([
+      "a",
+      "",
+      "a-1",
+      "",
+      "",
+      "a-2",
+    ]);
+  });
+
+  it("gives the same ids as a count from 1 each time, for generated documents", () => {
+    // The reference is the plain rule of 3.7: a taken slug gets -1, then -2, … skipping any taken.
+    const reference = (texts: string[]): string[] => {
+      const used = new Set<string>();
+      return texts.map((t) => {
+        const base = slugify(t);
+        if (base === "") return "";
+        let slug = base;
+        for (let n = 1; used.has(slug); n++) slug = `${base}-${n}`;
+        used.add(slug);
+        return slug;
+      });
+    };
+    const words = ["a", "A", "a 1", "a-2", "a 1 1", "b", "b 1", "a 3", "---", "a 01", "x 1 2"];
+    const wrap = [(t: string) => `# ${t}`, (t: string) => `> # ${t}`, (t: string) => `- # ${t}`];
+    let seed = 12345;
+    const next = (m: number): number => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return Math.floor(seed / 65536) % m;
+    };
+    for (let doc = 0; doc < 300; doc++) {
+      const texts: string[] = [];
+      const parts: string[] = [];
+      for (let i = 0, count = 1 + next(25); i < count; i++) {
+        const t = words[next(words.length)] ?? "a";
+        texts.push(t);
+        parts.push((wrap[next(wrap.length)] ?? wrap[0] ?? ((x: string) => x))(t), "");
+      }
+      expect(slugs(parts.join("\n"))).toEqual(reference(texts));
+    }
   });
 
   it("starts again for the next document", () => {
