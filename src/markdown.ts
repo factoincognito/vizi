@@ -398,18 +398,28 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** Makes the slugs of one document differ: a repeat gets `-1`, `-2`, …, skipping any that is taken. Headings without a slug stay so. */
-function makeSlugsUnique(blocks: Block[], used: Set<string>): void {
+/**
+ * Makes the slugs of one document differ: a repeat gets `-1`, `-2`, …, skipping any that is taken.
+ * Headings without a slug stay so. `next` holds, for each slug that was repeated, the number to
+ * try next: every `slug-<n>` below it is taken (`used` only grows), so a repeat starts there and
+ * the work stays linear. `used` is still asked, as a later heading may have taken `slug-<n>` as
+ * its own text.
+ */
+function makeSlugsUnique(blocks: Block[], used: Set<string>, next: Map<string, number>): void {
   for (const b of blocks) {
     if (b.t === "heading" && b.slug !== "") {
-      let slug = b.slug;
-      for (let n = 1; used.has(slug); n++) slug = `${b.slug}-${n}`;
-      used.add(slug);
-      b.slug = slug;
+      const base = b.slug;
+      if (used.has(base)) {
+        let n = next.get(base) ?? 1;
+        while (used.has(`${base}-${n}`)) n++;
+        next.set(base, n + 1);
+        b.slug = `${base}-${n}`;
+      }
+      used.add(b.slug);
     } else if (b.t === "quote") {
-      makeSlugsUnique(b.children, used);
+      makeSlugsUnique(b.children, used, next);
     } else if (b.t === "list") {
-      for (const item of b.items) makeSlugsUnique(item, used);
+      for (const item of b.items) makeSlugsUnique(item, used, next);
     }
   }
 }
@@ -460,7 +470,7 @@ export function render(text: string, opts: RenderOptions = {}): Block[] {
   // Comments are dropped once, at the top, by the same pass as in the parsers (R9).
   const lines = scan(text).lines.map((l) => l.text);
   const blocks = parseBlocks(lines, opts, 0);
-  makeSlugsUnique(blocks, new Set());
+  makeSlugsUnique(blocks, new Set(), new Map());
   return blocks;
 }
 
