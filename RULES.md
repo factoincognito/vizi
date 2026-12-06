@@ -3,12 +3,12 @@ Adopted: Adam, 2026-11-05 13:03 to 13:05, product-office DECISIONS.md; admitted 
 
 L § 2 The project and its files
 (1) This repository is public.
-(2) The project's purpose, goals and product decisions are in `memory/project.md`; the specification is `docs/SPEC.md`.
+(2) The project's purpose, goals and product decisions are in `memory/project.md`; the specification is `docs/SPEC.md`, the index, and the files of `docs/spec/` that it lists.
 (3) The backlog is `docs/BACKLOG.md`, the staging file `docs/NEXT_SESSION.md`, and the decisions file `memory/decisions.md`, with decisions that need more than a table row as ADRs in `docs/decisions/`. Session reasoning that cannot be derived from the repository goes in `memory/context.md`, a change of scope or goals in `memory/project.md`. The change history is `CHANGELOG.md`, the status `STATUS.md`, the language pack's code standards `languages/web/code-standards.md`, and the CI reviewer is in `.github/reviewer/`.
 (4) The template's `docs/CROG_ONBOARDING.md` and `memory/roles.md` are not kept; what they held is in the product office's Rules and Processes.
 (5) At session start, Clead also reads `memory/context.md`.
 (6) In these local rules, `§ n` and `P-n § m` refer to the product office's `RULES.md` and its processes, and `L § n` to this file.
-Adopted: (1) to (3) and (5) not recorded, carried over from vizi:CLAUDE.md "Public repo", "Where everything is", "Session startup" 1, "Session end" 2 and "If you are Crog", and vizi:memory/decisions.md (header); (4) and (6) Clead, PO-72 step 5 cutover (P-7 § 3 (2), P-11 § 4 (3))
+Adopted: (1) to (3) and (5) not recorded, carried over from vizi:CLAUDE.md "Public repo", "Where everything is", "Session startup" 1, "Session end" 2 and "If you are Crog", and vizi:memory/decisions.md (header); (4) and (6) Clead, PO-72 step 5 cutover (P-7 § 3 (2), P-11 § 4 (3)); (2) as now worded, Clead, 2026-12-06, PO-220 B2 (PO-190 item 2), HOW under `RULES.md` § 6 (2), the batch asked for by Adam, 2026-12-06 01:55 and 02:00, product-office DECISIONS.md
 
 L § 3 Review inputs
 (1) A review of a vizi PR, by the CI reviewer (L § 4) or by a Crog agent that Clead starts, is given only the diff and `CLAUDE.md`, `RULES.md`, `memory/standards.md` and `docs/SPEC.md` as they are on the PR's base commit; where `docs/SPEC.md` is an index, the section files in `docs/spec/` that it lists too. The CI reviewer's own fixed instructions (`.github/reviewer/instructions.md`) are not context. The review is not given the PR description, comments or commit messages.

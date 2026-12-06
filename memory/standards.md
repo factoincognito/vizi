@@ -10,7 +10,7 @@ processes, and `L § n` to this repository's `RULES.md`.*
 P-3 § 3 (1).
 
 ## 2. Spec compliance check
-P-3 § 3 (2), against `docs/SPEC.md` (L § 2 (2)).
+P-3 § 3 (2), against the specification: the index `docs/SPEC.md` and the files of `docs/spec/` it lists (L § 2 (2)).
 
 ## 3. Error handling and type validation — second pass
 P-3 § 3 (3).
