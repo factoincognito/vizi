@@ -127,7 +127,7 @@ With Claude, the Clead and Crog workflow comes on top of it.
 **What does not work without Claude.**
 
 - Clead and Crog, and everything they do: specs, reviews, merges,
-  session start and end, `..wrap` and pins.
+  session start and end, and pins.
 - `CLAUDE.md` and `RULES.md` are written for Clead and Crog, and
   `memory/context.md` is Clead's session notes. Without Claude, nobody
   reads them as instructions.
