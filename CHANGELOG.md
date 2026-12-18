@@ -131,6 +131,7 @@ All notable changes to Vizi - backlog visualizer are documented here.
 - Version history (PBI-1.40, section 3.17): `version` 0.2.0 in `package.json`, the build gives it to the page; the footer shows the version and a "Version history" link; the history view opens by itself once after an upgrade (`vizi.seenVersion` in local storage); spec 2.2, 3.8, 3.9, 3.12 and 3.16 follow the code (#146).
 - Heading ids (PBI-1.41): making the ids of repeated headings unique is linear in the number of headings, not quadratic (20 000 lines of `# a` took 11 s of CPU, now about 40 ms); the ids are the same; new speed and id tests (#147).
 - Accessibility (PBI-1.39): the Owner and token fields of "Add a token" are described by the one-token note and the saved-token note (`aria-describedby`), so a screen reader reads them at the fields; spec 3.12 "Accessibility" says so; no text, id or tab order changes (#148).
+- README: the list of what needs Claude no longer names `..wrap`, which has been no rule since product-office Process P-8 § 1 (2) (#154).
 
 ## Project created
 
