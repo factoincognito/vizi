@@ -5,17 +5,6 @@ repository. Which changes need which review: product-office `RULES.md`
 § 28; the review inputs and the CI reviewer's rules: `RULES.md` L § 3
 and L § 4.*
 
-## Workflows that comment
-
-- `review.yml` only posts a `<!-- clead-review-ready -->` marker comment
-  on PRs that touch `src/`, and nothing reads it.
-- `changelog.yml` posts a reminder on every merge to open a CHANGELOG
-  PR, except for a PR that already changed `CHANGELOG.md`.
-
-Clead cannot reach a Crog session running in Adam's VS Code (tested
-2026-09-30 with Remote Control from a cloud Clead session: not
-reachable).
-
 ## CI review (PO-68 pilot, from PR #68)
 
 `.github/workflows/crog-review.yml` runs Crog's review on a pull request that
