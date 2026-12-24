@@ -136,7 +136,7 @@ All notable changes to Vizi - backlog visualizer are documented here.
 - Tests: every file of `docs/spec/` has exactly one row in the index, `docs/SPEC.md` (#152).
 - Rules: a separate Crog agent runs on the model that product-office Process P-1 § 6 (1) sets, no longer always on Opus (#151); `RULES.md` L § 2 (2) and `memory/standards.md` name the specification as the index and the files it lists (#153).
 - Backlog detail: the line numbers in the inventory of PBI-1.10 link to the commit they were read at (#150).
-- Records only (backlog, status, decisions, changelog): #86, #113, #120, #124, #125, #128, #129, #130, #137, #139, #142, #144 and #149.
+- Records only (backlog, status, decisions, changelog): #86, #113, #120, #124, #125, #128, #129, #130, #137, #139, #142, #144, #149 and #155.
 
 ## Project created
 
