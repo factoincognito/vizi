@@ -132,6 +132,11 @@ All notable changes to Vizi - backlog visualizer are documented here.
 - Heading ids (PBI-1.41): making the ids of repeated headings unique is linear in the number of headings, not quadratic (20 000 lines of `# a` took 11 s of CPU, now about 40 ms); the ids are the same; new speed and id tests (#147).
 - Accessibility (PBI-1.39): the Owner and token fields of "Add a token" are described by the one-token note and the saved-token note (`aria-describedby`), so a screen reader reads them at the fields; spec 3.12 "Accessibility" says so; no text, id or tab order changes (#148).
 - README: the list of what needs Claude no longer names `..wrap`, which has been no rule since product-office Process P-8 § 1 (2) (#154).
+- Tests (PBI-1.6): a browser test looks for a missing link only once the card's description is shown, and a new one covers a slow load that answers after a newer address was not found (#141).
+- Tests: every file of `docs/spec/` has exactly one row in the index, `docs/SPEC.md` (#152).
+- Rules: a separate Crog agent runs on the model that product-office Process P-1 § 6 (1) sets, no longer always on Opus (#151); `RULES.md` L § 2 (2) and `memory/standards.md` name the specification as the index and the files it lists (#153).
+- Backlog detail: the line numbers in the inventory of PBI-1.10 link to the commit they were read at (#150).
+- Records only (backlog, status, decisions, changelog): #86, #113, #120, #124, #125, #128, #129, #130, #137, #139, #142, #144, #149 and #155.
 
 ## Project created
 
