@@ -138,6 +138,7 @@ All notable changes to Vizi - backlog visualizer are documented here.
 - Backlog detail: the line numbers in the inventory of PBI-1.10 link to the commit they were read at (#150).
 - Records only (backlog, status, decisions, changelog): #86, #113, #120, #124, #125, #128, #129, #130, #137, #139, #142, #144, #149 and #155.
 - PR flow: the product office's central scripts check and merge vizi's PRs (product-office PO-242). The workflows `changelog.yml`, a reminder after a merge, and `review.yml`, a marker that nothing read, are gone; a test lets no workflow but the CI reviewer comment on a PR; the PR template has the parts that the scripts ask for (#156).
+- README: Clead starts Crog, as an agent of its own session, and no longer the reader from a Claude Code tab; VS Code is for reading, building and debugging the code (#157).
 
 ## Project created
 
